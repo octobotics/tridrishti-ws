@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # The robot controller is wired to can1. Override this for a bench adapter,
-# for example: CAN_IFACE=can0 ./scripts/can_interface.sh up.
+# for example: CAN_IFACE=can1 ./scripts/can_interface.sh up.
 CAN_IFACE="${CAN_IFACE:-can1}"
 CAN_BITRATE="${CAN_BITRATE:-1000000}"
 CAN_RESTART_MS="${CAN_RESTART_MS:-100}"

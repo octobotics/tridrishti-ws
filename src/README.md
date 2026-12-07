@@ -1,7 +1,11 @@
 # Robot stack repositories
 
-Please get **Hrithik Dhongadi**'s approval before changing files or making
-commits. See [Working in this workspace](../README.md#working-in-this-workspace).
+## Changes to source packages
+
+Read the [source package contribution policy](CONTRIBUTING.md) before changing
+any package under `src/`. Changes go through the maintainer, except that
+contributors may propose `crawler-i2w-msgs` changes on a branch via pull
+request for the maintainer's review and approval.
 
 The robot stack uses the repositories below under `src/`. The authoritative
 list, including clone URLs, build order, binaries, and config paths, is

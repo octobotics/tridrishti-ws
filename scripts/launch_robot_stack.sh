@@ -20,7 +20,7 @@ STARTUP_DELAY_SEC="${STARTUP_DELAY_SEC:-0.1}"
 HEALTH_MONITOR_SCRIPT="${HEALTH_MONITOR_SCRIPT:-${SCRIPT_DIR}/monitor_robot_health.sh}"
 STOP_NODES_SCRIPT="${STOP_NODES_SCRIPT:-${SCRIPT_DIR}/stop_robot_nodes.sh}"
 CAN_INTERFACE_SCRIPT="${CAN_INTERFACE_SCRIPT:-${SCRIPT_DIR}/can_interface.sh}"
-CAN_IFACE="${CAN_IFACE:-can1}"
+CAN_IFACE="${CAN_IFACE:-can0}"
 CAN_BITRATE="${CAN_BITRATE:-1000000}"
 export CAN_IFACE CAN_BITRATE
 # eCAL network endpoints must be created after the robot Ethernet route exists.

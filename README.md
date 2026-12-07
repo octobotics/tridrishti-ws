@@ -7,9 +7,12 @@ current package list and launch order are defined in
 
 ## Working in this workspace
 
-**Hrithik Dhongadi** maintains this workspace. Please get his approval before
-changing files or making commits, including changes to source repositories,
-SDKs, scripts, configuration, and documentation.
+The [maintainer](src/CONTRIBUTING.md) oversees this workspace. Please get their
+approval before changing workspace scripts, SDKs, configuration,
+documentation, or making commits in the workspace repository. The packages
+under `src/` have a separate [contribution rule](src/CONTRIBUTING.md). Request
+changes through the maintainer, except for `crawler-i2w-msgs` changes
+submitted on a branch as a pull request for their review and approval.
 
 | Directory | What it contains |
 | --- | --- |
@@ -162,7 +165,8 @@ the PC's address in the active mode.
 
 ## View package changes in VS Code
 
-The workspace repository tracks only `src/README.md` under `src/`. Packages
+The workspace repository tracks only `src/README.md` and
+`src/CONTRIBUTING.md` under `src/`. Packages
 such as `src/mip-i2w` and `src/ouster-lidar-pub` have their **own** Git
 repositories. Clone them with the script above; they are not included in the
 workspace repository.
@@ -191,8 +195,8 @@ mv .git-root-backup .git
 Check that the backup name does not already exist before renaming. Deleting
 the root `.git` directory is also possible, but it discards the root
 repository's local history and configuration; use the reversible rename when
-you only want to change the VS Code view. Follow the maintenance approval rule
-above before changing workspace Git metadata or committing in any repository.
+you only want to change the VS Code view. Follow the contribution rules above
+before changing workspace Git metadata or committing in a package repository.
 
 ## Detailed guides
 

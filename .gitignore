@@ -19,6 +19,7 @@ sdks/*
 # Source packages are cloned and versioned in their own repositories.
 /src/*
 !/src/README.md
+!/src/CONTRIBUTING.md
 
 # CLion
 #  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
