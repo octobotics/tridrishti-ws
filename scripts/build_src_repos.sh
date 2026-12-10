@@ -10,7 +10,6 @@ source "${REPO_LIST}"
 
 BUILD_TYPE="${BUILD_TYPE:-Debug}"
 export BUILD_TYPE
-export I2W_ECAL_INSTALL_DIR="${I2W_ECAL_INSTALL_DIR:-${SRC_DIR}/i2w/build/third_party/ecal-install}"
 
 find_local_cmake_bin() {
   local sdk_root="$1"
@@ -39,7 +38,7 @@ usage() {
   cat <<EOF
 Usage: $(basename "$0") [OPTIONS] [REPO...]
 
-Builds all buildable repos in ${SRC_DIR}.
+Builds selected repos in manifest order. Selecting i2w builds and installs its Ubuntu packages.
 
 Options:
   -h, --help             Show this help.
@@ -47,7 +46,6 @@ Options:
 
 Environment:
   BUILD_TYPE=Debug|Release
-  I2W_ECAL_INSTALL_DIR=/path/to/ecal-install
 
 This script automatically prefers a matching CMake from:
   ${WORKSPACE_DIR}/sdks/cmake-*-linux-\$(uname -m)/bin
@@ -114,8 +112,12 @@ build_repo() {
   echo
   echo "==> Building ${repo} (${BUILD_TYPE})"
   (
-    cd "${repo_dir}"
-    ./scripts/build.sh
+    cd "${repo_dir}" || exit 1
+    if [[ $repo == i2w ]]; then
+      bash ./scripts/build_ubuntu.sh --install
+    else
+      ./scripts/build.sh
+    fi
   )
 }
 

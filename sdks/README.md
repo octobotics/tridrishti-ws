@@ -54,8 +54,8 @@ the mission planner's required Doxygen target. The Ouster SDK's own
 list. `libglfw3-dev` is kept here because the current Ouster CMake package
 looks it up when another package consumes the static SDK.
 
-The [`i2w` build script](../src/i2w/scripts/build.sh) requires **CMake 3.24
-or newer** to build eCAL. This workspace contains CMake 3.25.3 for Jetson at
+The [`i2w` build script](../src/i2w/scripts/build.sh) requires **CMake 3.22
+or newer** to build the shared library. This workspace contains CMake 3.25.3 for Jetson at
 `sdks/cmake-3.25.3-linux-aarch64/`; put it first in `PATH` before building:
 
 ```bash
@@ -78,7 +78,7 @@ sh sdks/cmake-3.25.3-linux-aarch64.sh \
   --prefix="$PWD/sdks/cmake-3.25.3-linux-aarch64"
 ```
 
-On a different architecture, use a compatible CMake 3.24+ binary; the
+On a different architecture, use a compatible CMake 3.22+ binary; the
 `linux-aarch64` installer only runs on ARM64. The `PATH` export applies to the
 current shell, including when it runs `./scripts/build_src_repos.sh`.
 
@@ -163,10 +163,9 @@ git -C utils/logger checkout 1ae04fea12392422f3a7c9c4ad749aa4bb6a2f0f
 ```
 
 Skip that command if `utils/logger/CMakeLists.txt` is already present.
-The `i2w` build script separately clones and builds its pinned eCAL checkout
-under `src/i2w/third_party/ecal` and downloads DataTamer through CMake. An
-internet connection is therefore needed on a clean build even after the SDK
-folders above have been cloned.
+The `i2w` build script installs the matching eCAL package from
+`src/i2w/third_party/debs/`. CMake downloads the pinned DataTamer source
+on the first build.
 
 ## 5. Build the source packages
 

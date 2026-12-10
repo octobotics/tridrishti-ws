@@ -4,7 +4,6 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LOG_DIR="${LOG_DIR:-${ROOT}/logs/local-fusion}"
-I2W_ECAL_INSTALL_DIR="${I2W_ECAL_INSTALL_DIR:-${ROOT}/src/i2w/build/third_party/ecal-install}"
 
 OUSTER_DIR="${OUSTER_DIR:-${ROOT}/src/ouster-lidar-pub}"
 MIP_DIR="${MIP_DIR:-${ROOT}/src/mip-lidar-aiding-i2w}"
@@ -106,11 +105,11 @@ require_file "${OUSTER_CONFIG}" "Ouster config"
 require_file "${MIP_CONFIG}" "MIP config"
 require_file "${LOCAL_EKF_CONFIG}" "local EKF config"
 
-if [[ -d "${I2W_ECAL_INSTALL_DIR}/bin" ]]; then
+if [[ -n "${I2W_ECAL_INSTALL_DIR:-}" && -d "${I2W_ECAL_INSTALL_DIR}/bin" ]]; then
   export PATH="${I2W_ECAL_INSTALL_DIR}/bin:${PATH}"
 fi
 
-if [[ -d "${I2W_ECAL_INSTALL_DIR}/lib" ]]; then
+if [[ -n "${I2W_ECAL_INSTALL_DIR:-}" && -d "${I2W_ECAL_INSTALL_DIR}/lib" ]]; then
   export LD_LIBRARY_PATH="${I2W_ECAL_INSTALL_DIR}/lib:${LD_LIBRARY_PATH:-}"
 fi
 

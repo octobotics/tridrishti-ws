@@ -12,7 +12,6 @@ source "${REPO_LIST}"
 LOG_BASE_DIR="${LOG_BASE_DIR:-${ROOT}/logs/robot}"
 SESSION_ID="${SESSION_ID:-$(date +%Y%m%d_%H%M%S)}"
 LOG_DIR="${LOG_DIR:-${LOG_BASE_DIR}/${SESSION_ID}}"
-I2W_ECAL_INSTALL_DIR="${I2W_ECAL_INSTALL_DIR:-${SRC_DIR}/i2w/build/third_party/ecal-install}"
 # Nodes are independent eCAL participants; keep a small stagger to make their
 # log start-up readable without adding the former multi-second stack delay.
 # Set STARTUP_DELAY_SEC=0 to launch them back-to-back if required.
@@ -484,11 +483,11 @@ done
 mkdir -p "${LOG_DIR}"
 write_session_env
 
-if [[ -d "${I2W_ECAL_INSTALL_DIR}/bin" ]]; then
+if [[ -n "${I2W_ECAL_INSTALL_DIR:-}" && -d "${I2W_ECAL_INSTALL_DIR}/bin" ]]; then
   export PATH="${I2W_ECAL_INSTALL_DIR}/bin:${PATH}"
 fi
 
-if [[ -d "${I2W_ECAL_INSTALL_DIR}/lib" ]]; then
+if [[ -n "${I2W_ECAL_INSTALL_DIR:-}" && -d "${I2W_ECAL_INSTALL_DIR}/lib" ]]; then
   export LD_LIBRARY_PATH="${I2W_ECAL_INSTALL_DIR}/lib:${LD_LIBRARY_PATH:-}"
 fi
 

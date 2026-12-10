@@ -57,7 +57,7 @@ versions verified in this workspace are:
 | MIP SDK | 4.0.0 / `212583c` | MIP IMU node |
 | KISS-ICP | 1.3.0 / `1ffa7d7` | LiDAR odometry |
 | myactuator_rmd | CMake project 0.0.1 / `c43980c` | Drive motor node |
-| CMake for Jetson | 3.25.3 | `i2w`/eCAL build |
+| CMake for Jetson | 3.25.3 | `i2w` package build |
 
 Keep these source folders at their documented paths under `sdks/`. The
 Ouster SDK must be built first so
@@ -115,10 +115,21 @@ are in `scripts/README.md`.
 ./scripts/build_src_repos.sh
 ```
 
-The build script uses the order in `scripts/src_repos.sh` and automatically
-prefers the matching CMake binary under `sdks/`. On a clean build, `i2w` also
-downloads its pinned eCAL checkout and DataTamer source, so network access is
-needed.
+The workspace builds `src/i2w` first and installs `libi2w0` and `libi2w-dev`
+with apt before building the nodes. To build and verify just the shared library:
+
+```bash
+./scripts/build_src_repos.sh i2w
+```
+
+Use the i2w checkout with Ubuntu packaging support in `src/i2w`. Its build
+selects the bundled eCAL 6.1.1 package for Ubuntu 22.04 or 24.04 on amd64
+or arm64. A clean build needs network access for DataTamer and missing Ubuntu
+dependencies. Run the build as your normal user. The install step uses sudo.
+
+A node can use the installed copy with `find_package(i2w CONFIG REQUIRED)` and
+`target_link_libraries(<node> PRIVATE i2w::i2w)`. Nodes that still include
+`src/i2w` with `add_subdirectory` continue to build their own copy.
 
 ## Start and monitor the robot
 
