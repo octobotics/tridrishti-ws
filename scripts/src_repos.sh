@@ -20,6 +20,6 @@ SRC_REPOS=(
   "local-ekf-i2w|https://github.com/octobotics/local-ekf-i2w.git|build|local_ekf|build/local_ekf_i2w_node|config/config.json|0"
   "tank-localization-i2w|https://github.com/octobotics/tank-localization-i2w.git|build|tank_localization|build/tank_localization_i2w_node|config/config.json|1"
   "TriDrishti-ControllerNode|https://github.com/octobotics/TriDrishti-ControllerNode.git|build|mcu|build/robot_mcu_node||1"
-  "TriDrishti-MyActuator-CPF|https://github.com/octobotics/TriDrishti-MyActuator-CPF.git|build|myactuator|build/myactuator_cpf_i2w_diff_drive||0"
+  "TriDrishti-MyActuator-CPF|https://github.com/octobotics/TriDrishti-MyActuator-CPF.git|build|myactuator|build/myactuator_cpf_i2w_diff_drive|config/config.json|0"
   "TriDrishti-STMHALNode|https://github.com/octobotics/TriDrishti-STMHALNode.git|build|stmhal|build/stm_node||1"
 )

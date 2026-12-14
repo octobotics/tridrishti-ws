@@ -102,6 +102,7 @@ does not establish that the motors are powered and acknowledging frames.
 | [pull_src_repos.sh](pull_src_repos.sh) | Fast-forward selected repositories | `./scripts/pull_src_repos.sh mip-i2w` |
 | [build_src_repos.sh](build_src_repos.sh) | Build all or selected repositories | `./scripts/build_src_repos.sh mip-i2w` |
 | [ecal_map.py](ecal_map.py) | Export a live eCAL node/topic/service graph to `ecal_topology/` | `python3 scripts/ecal_map.py` |
+| [multicast_size_check.py](multicast_size_check.py) | Measure multicast UDP delivery by payload size across hosts | `python3 scripts/multicast_size_check.py receive --interface 192.168.0.138` |
 | [toggle_network_interface.sh](toggle_network_interface.sh) | Switch the robot Ethernet port between inter-device and normal network modes | `./scripts/toggle_network_interface.sh status` |
 | [launch_local_fusion.sh](launch_local_fusion.sh) | Older three-node fusion test launcher | See note below |
 
